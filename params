@@ -1,0 +1,21 @@
+// nsgo parameters file for bouttleneck.cc
+// usage: nsgo scratch/bouttleneck -conf=params
+
+file = scratch/bouttleneck
+mode = RED
+jobs = 3
+out  = traces
+
+// baseline values (any left out use the defaults of bouttleneck.cc)
+tcprate  = 100Mbps
+udprate  = 4Mbps
+btlrate  = 5Mbps
+tcpdelay = 2ms
+udpdelay = 2ms
+btldelay = 10ms
+
+// one-at-a-time sweeps: the other parameters stay at their baseline
+sweep_btlrate  = 3Mbps,5Mbps,8Mbps
+sweep_tcprate  = 50Mbps,100Mbps,200Mbps
+sweep_udprate  = 2Mbps,4Mbps,6Mbps
+sweep_btldelay = 5ms,10ms,20ms
