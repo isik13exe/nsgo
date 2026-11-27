@@ -11,6 +11,6 @@ ns-3 side: copy ns3/bouttleneck.cc into your ns-3 scratch/ directory.
 
 Run from any directory (ns3 is taken from PATH, symlinks are followed; or pass -ns3=<path>):
 
-    /path/to/nsgo scratch/bouttleneck -conf=/path/to/params.txt
+    ./nsgo scratch/bouttleneck -conf=/path/to/params
 
-Results go to <out>/<mode>/<label>/results.json; charts go to <out>/pictures/.
+Results go to <-out->/<-mode->/<-label->/results.json; charts go to <-out->/pictures/.
