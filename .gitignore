@@ -1,0 +1,6 @@
+traces/
+nsgo
+ns3/
+builds/
+go.mod
+go.sum
