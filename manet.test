@@ -1,0 +1,5 @@
+// Campagne du TP (nsgo -test=manet.test manet-aodv-olsr.cc)
+speeds=0,1,5,10,20
+protocols=aodv,olsr
+runs=10
+outdir=results
