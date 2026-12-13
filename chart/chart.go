@@ -1,4 +1,3 @@
-// Package chart dessine les graphes comparatifs AODV / OLSR.
 package chart
 
 import (
@@ -37,7 +36,6 @@ func readCSV(path string) ([][]string, tools.Error) {
 	return rows[1:], nil
 }
 
-// ReadSeries retourne le nombre de paquets reçus par seconde.
 func ReadSeries(path string) ([]float64, tools.Error) {
 	rows, e := readCSV(path)
 	if e != nil {
@@ -50,7 +48,6 @@ func ReadSeries(path string) ([]float64, tools.Error) {
 	return out, nil
 }
 
-// ReadCounts retourne le nombre de messages de routage par type.
 func ReadCounts(path string) (map[string]float64, tools.Error) {
 	rows, e := readCSV(path)
 	if e != nil {
@@ -104,7 +101,6 @@ func lines(path, title string, labels, names []string, values [][]float64) tools
 	return save(path, p, err)
 }
 
-// All genere tous les graphes dans dir.
 func All(dir string, t Table, protocols []string, speeds []int,
 	series map[string][]float64, types map[string]map[string]float64) tools.Error {
 	var names, speedLabels []string
@@ -152,7 +148,6 @@ func All(dir string, t Table, protocols []string, speeds []int,
 		return e
 	}
 
-	// repartition des messages de controle (scenarios statique et rupture)
 	for _, p := range protocols {
 		set := map[string]bool{}
 		for _, s := range []string{"mobility/" + p, "break/" + p} {
@@ -179,7 +174,6 @@ func All(dir string, t Table, protocols []string, speeds []int,
 	return nil
 }
 
-// Timers compare deux reglages des intervalles OLSR.
 func Timers(dir string, speeds []int, names []string, pdr, kb [][]float64) tools.Error {
 	var labels []string
 	for _, v := range speeds {
@@ -191,8 +185,6 @@ func Timers(dir string, speeds []int, names []string, pdr, kb [][]float64) tools
 	return bars(dir+"/olsr_timers_overhead.png", "OLSR : overhead (Ko) selon les intervalles", labels, names, kb)
 }
 
-// Throughput trace le debit UDP (Mbit/s) seconde par seconde, a partir des
-// fichiers series.csv d'une simulation par protocole (paquets recus x 512 octets).
 func Throughput(path, title string, seriesFiles, protocols []string) tools.Error {
 	var values [][]float64
 	var names []string
